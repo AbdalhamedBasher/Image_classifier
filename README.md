@@ -29,7 +29,9 @@ Upload Image → FastAPI Backend
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/RadiologyAI.git
-cd RadiologyAI
+cd RadiologyAI  # or your repo folder name
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
 pip install -r requirements.txt
 ```
 
@@ -49,6 +51,14 @@ python main.py
 ```
 
 Open **http://localhost:8000** in your browser.
+
+FastAPI docs are available at **http://localhost:8000/docs**.
+
+### Notes
+
+- First run downloads model weights (TorchXRayVision), embedding models (Sentence-Transformers), and creates a local `chroma_db/` cache (ignored by git).
+- Initial startup can take a few minutes on CPU while models initialize.
+- Recommended Python: 3.10–3.11 for best dependency compatibility.
 
 ## 📁 Project Structure
 

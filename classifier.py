@@ -3,14 +3,13 @@ RadiologyAI - Chest X-Ray Image Classifier
 Uses TorchXRayVision pre-trained DenseNet model for 18-pathology classification.
 """
 
-import torch
-import torchxrayvision as xrv
-import torchvision.transforms as transforms
-import numpy as np
-from PIL import Image
-from skimage.io import imread
 import io
 import warnings
+
+import numpy as np
+from PIL import Image
+import torch
+import torchxrayvision as xrv
 
 warnings.filterwarnings("ignore")
 
@@ -88,13 +87,14 @@ class ChestXRayClassifier:
         # Build results
         results = {}
         for i, label in enumerate(self.model.pathologies):
-            if label in PATHOLOGY_LABELS or label != "":
-                confidence = float(probs[i])
-                results[label] = {
-                    "confidence": round(confidence, 4),
-                    "percentage": round(confidence * 100, 2),
-                    "severity": self._get_severity(confidence)
-                }
+            if not label:
+                continue
+            confidence = float(probs[i])
+            results[label] = {
+                "confidence": round(confidence, 4),
+                "percentage": round(confidence * 100, 2),
+                "severity": self._get_severity(confidence),
+            }
 
         # Sort by confidence (descending)
         results = dict(sorted(results.items(), key=lambda x: x[1]["confidence"], reverse=True))
