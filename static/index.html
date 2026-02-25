@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RadiologyAI - AI-powered chest X-ray classifier to assist radiologists with diagnosis using deep learning and medical knowledge RAG.">
+    <title>RadiologyAI — Chest X-Ray Diagnostic Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-brain">🧠</div>
+            <div class="loading-text">Analyzing X-Ray...</div>
+            <div class="loading-subtext">AI is processing your image</div>
+            <div class="loading-steps">
+                <div class="loading-step active" id="step1">
+                    <span class="loading-step-icon">⏳</span>
+                    <span>Classifying pathologies...</span>
+                </div>
+                <div class="loading-step" id="step2">
+                    <span class="loading-step-icon">⏳</span>
+                    <span>Retrieving medical context...</span>
+                </div>
+                <div class="loading-step" id="step3">
+                    <span class="loading-step-icon">⏳</span>
+                    <span>Generating diagnostic report...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-icon">🧠</div>
+                <div class="logo-text">
+                    <h1>RadiologyAI</h1>
+                    <div class="subtitle">Chest X-Ray Diagnostic Assistant</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer">
+            <span class="disclaimer-icon">⚠️</span>
+            <span><strong>Diagnostic Aid Only</strong> — This AI tool is designed to assist, not replace, clinical judgment. All findings must be validated by a qualified radiologist. Not intended for clinical decision-making.</span>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+
+            <!-- Left Column: Upload -->
+            <div class="left-column">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="icon">📤</span>
+                        <h2>Upload Chest X-Ray</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="upload-zone" id="uploadZone">
+                            <span class="upload-icon">🫁</span>
+                            <div class="upload-title">Drop your X-ray image here</div>
+                            <div class="upload-subtitle">
+                                or <span onclick="document.getElementById('fileInput').click()">browse files</span>
+                                <br>PNG, JPEG, BMP, TIFF • Max 50MB
+                            </div>
+                            <input type="file" id="fileInput" class="upload-input" accept="image/png,image/jpeg,image/jpg,image/bmp,image/tiff,image/webp">
+                        </div>
+
+                        <div class="preview-container" id="previewContainer">
+                            <div class="preview-image-wrapper">
+                                <img id="previewImage" class="preview-image" alt="X-ray preview">
+                                <div class="preview-filename">
+                                    <span id="fileName">filename.png</span>
+                                    <button class="remove-btn" onclick="removeImage()">✕ Remove</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="error-message" id="errorMessage"></div>
+
+                        <button class="analyze-btn" id="analyzeBtn" onclick="analyzeImage()" disabled>
+                            <span class="spinner"></span>
+                            <span class="btn-text">🔬 Analyze X-Ray</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Classification Results Card (below upload on left) -->
+                <div class="card results-panel" id="classificationCard" style="margin-top: 24px">
+                    <div class="card-header">
+                        <span class="icon">📊</span>
+                        <h2>Pathology Classification</h2>
+                    </div>
+                    <div class="card-body">
+                        <div id="summarySection"></div>
+                        <div class="pathology-list" id="pathologyList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Results -->
+            <div class="right-column">
+
+                <!-- Diagnostic Report Card -->
+                <div class="card results-panel" id="reportCard">
+                    <div class="card-header">
+                        <span class="icon">📋</span>
+                        <h2>Diagnostic Report</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="report-content" id="reportContent"></div>
+                        <div class="report-disclaimer" id="reportDisclaimer"></div>
+                        <div class="report-meta" id="reportMeta"></div>
+                    </div>
+                </div>
+
+                <!-- Knowledge Context Card -->
+                <div class="card results-panel" id="contextCard" style="margin-top: 24px">
+                    <div class="card-header">
+                        <span class="icon">📚</span>
+                        <h2>Medical Knowledge Context</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="context-list" id="contextList"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

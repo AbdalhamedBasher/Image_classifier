@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+python-multipart
+torchxrayvision
+torch
+torchvision
+chromadb
+sentence-transformers
+Pillow
+numpy
+google-generativeai
+scikit-image
